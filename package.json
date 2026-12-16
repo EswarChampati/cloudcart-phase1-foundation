@@ -1,0 +1,20 @@
+{
+  "name": "cloudcart-devsecops",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:user": "npm run dev -w @cloudcart/user-service",
+    "dev:product": "npm run dev -w @cloudcart/product-service",
+    "dev:order": "npm run dev -w @cloudcart/order-service",
+    "dev:payment": "npm run dev -w @cloudcart/payment-service",
+    "dev:all": "concurrently \"npm run dev:user\" \"npm run dev:product\" \"npm run dev:order\" \"npm run dev:payment\"",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
